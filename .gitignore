@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+.env*
+.idea/
+.tokensave/
+public/admin/
+tina/__generated__/
