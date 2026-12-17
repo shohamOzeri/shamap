@@ -37,7 +37,8 @@ pages/            One .js file per route, plus _app.js / _document.js / 404.js
 components/       Layout, Header (nav + dropdown + mobile menu), Footer, Seo, ContactSection,
                   ContactCta (contact button band), ServicePage, Photo (image or placeholder)
 lib/
-  content.js      getContent(collection, slug): reads content/*.json at build time
+  tina.js         getDoc(collection, file): loads a TinaCMS document at build time
+  useDoc.js       useDoc(doc, collection): live-editable document data (useTina)
   site.js         basePath helper (asset()) and the services list
 content/          TinaCMS-managed content (JSON). Current text is temporary placeholder copy.
   settings/site.json
@@ -57,7 +58,9 @@ public/static/    Static assets
 
 ## Data flow
 
-Each page uses `getStaticProps` to read its JSON from `content/` at build time and passes it to React components. No data is fetched at runtime. When the client edits content in TinaCMS, Tina commits the JSON change to the repo. That push triggers the GitHub Action, which rebuilds and redeploys the site.
+Each page's `getStaticProps` loads its documents through Tina's generated GraphQL client (`lib/tina.js` → `tina/__generated__/client`) at build time. That means a Tina GraphQL server must be reachable during `next build`: Tina Cloud in CI, or the local data layer with `npm run build:local`. Components read the documents through `useDoc()` (`lib/useDoc.js`, a wrapper around `useTina`). In the admin this gives live preview, and the `data-tina-field` attributes make fields click-to-edit. On the public site it just returns the static data. No data is fetched at runtime.
+
+When the client edits content in TinaCMS, Tina commits the JSON change to the repo. That push triggers the GitHub Action, which rebuilds and redeploys the site.
 
 ## Hebrew / RTL
 
@@ -94,13 +97,17 @@ The workflow sets it to `/<repo-name>`. With a custom domain, set it to empty an
 
 ```bash
 npm install
-npm run dev          # Next.js + TinaCMS local mode; admin at http://localhost:3000/admin/index.html
+npm run dev          # Next.js + TinaCMS local mode; admin at http://localhost:3000/admin
 npm run dev:next     # Next.js only
-npm run build:local  # static export without Tina (no credentials needed)
+npm run build:local  # static export using Tina's local data layer (no credentials needed)
 npm run build        # tinacms build + next build (needs Tina Cloud credentials)
 ```
 
 ## Deployment setup (one-time)
+
+`/admin` only exists in two places: during `npm run dev` (local mode, edits save to the files on disk), and on the deployed site after a `tinacms build` with Tina Cloud credentials. `npm run dev:next` doesn't include the admin.
+
+The TinaCMS collections have English names and labels. `TINA_TOKEN` must be a **Content (Readonly)** token, not a Search token. `scripts/next-build.js` forces `NODE_ENV=production`, because `tinacms build --local -c` otherwise starts `next build` with a non-production `NODE_ENV`, which breaks prerendering.
 
 1. Create a project on [Tina Cloud](https://app.tina.io), connect this repo and add the Pages URL as a site URL.
 2. Add the repo secrets `NEXT_PUBLIC_TINA_CLIENT_ID` and `TINA_TOKEN`.

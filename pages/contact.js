@@ -1,9 +1,11 @@
 import Layout from '../components/Layout';
 import ContactSection from '../components/ContactSection';
-import { getContent } from '../lib/content';
+import { useDoc } from '../lib/useDoc';
+import { getCommonDocs, getDoc } from '../lib/tina';
 
 // Standalone contact page; the same section also appears at the bottom of the home page.
-export default function Contact({ site, contact }) {
+export default function Contact({ site, contact: contactDoc }) {
+  const contact = useDoc(contactDoc, 'contact');
   return (
     <Layout site={site} title={contact.title}>
       <ContactSection contact={contact} />
@@ -11,11 +13,11 @@ export default function Contact({ site, contact }) {
   );
 }
 
-export function getStaticProps() {
+export async function getStaticProps() {
   return {
     props: {
-      site: getContent('settings', 'site'),
-      contact: getContent('pages', 'contact'),
+      ...(await getCommonDocs()),
+      contact: await getDoc('contact', 'contact.json'),
     },
   };
 }

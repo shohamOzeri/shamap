@@ -1,13 +1,5 @@
-﻿import ServicePage from '../components/ServicePage';
-import { getContent } from '../lib/content';
+﻿import ServicePage, { serviceStaticProps } from '../components/ServicePage';
 
 export default ServicePage;
 
-export function getStaticProps() {
-  return {
-    props: {
-      site: getContent('settings', 'site'),
-      page: getContent('pages', 'care'),
-    },
-  };
-}
+export const getStaticProps = serviceStaticProps('care', 'care.json');
