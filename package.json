@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "tinacms dev -c \"next dev\"",
     "dev:next": "next dev",
-    "build": "tinacms build && next build",
+    "build": "tinacms build && node scripts/next-build.js",
     "build:local": "tinacms build --local --skip-cloud-checks -c \"node scripts/next-build.js\"",
     "start": "npx serve out"
   },

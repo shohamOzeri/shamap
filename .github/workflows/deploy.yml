@@ -26,8 +26,9 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          # Set to "" when using a custom domain.
-          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+          # Served from the root of the custom domain (public/CNAME), so no base path.
+          # If you ever serve from <user>.github.io/<repo> again, set this to /<repo>.
+          NEXT_PUBLIC_BASE_PATH: ""
           NEXT_PUBLIC_TINA_CLIENT_ID: ${{ secrets.NEXT_PUBLIC_TINA_CLIENT_ID }}
           TINA_TOKEN: ${{ secrets.TINA_TOKEN }}
       - uses: actions/upload-pages-artifact@v3

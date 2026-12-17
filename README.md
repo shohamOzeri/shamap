@@ -82,16 +82,20 @@ GitHub Pages serves `404.html` for any unknown URL. `pages/404.js` immediately r
 
 ## SEO / social
 
+`scripts/generate-sitemap.js` runs after every `next build` (via `scripts/next-build.js`). It writes `out/sitemap.xml` and `out/robots.txt`, finding pages from the exported HTML, so new pages are included automatically. The base URL comes from `url` in `content/settings/site.json`, and the sitemap is skipped if that is empty. `robots.txt` blocks `/admin/` and points to the sitemap.
+
+`components/Seo.js` also sets a canonical URL on each page.
+
 `components/Seo.js` sets the title, description and Open Graph/Twitter tags on every page. `og:image` points to `/static/og-image.jpg`. Set `url` in `content/settings/site.json` to the full site URL so the OG image gets an absolute URL.
 
 ## GitHub Pages and basePath
 
-When the site is served at `https://<user>.github.io/shamap/`, every URL needs the `/shamap` prefix. This is controlled by `NEXT_PUBLIC_BASE_PATH`:
+The site is served from the root of the custom domain `https://shohamozeri.com`, so `NEXT_PUBLIC_BASE_PATH` is empty in the workflow and `public/CNAME` contains the domain. If the site is ever served from `https://<user>.github.io/<repo>/` instead, set it to `/<repo>` (every URL then needs that prefix). It is used in three places:
 - `next.config.js` sets `basePath` from it (this handles `next/link`).
 - `asset()` in `lib/site.js` prefixes plain `<img>`/`<link>` paths.
 - `tina/config.js` uses it for the admin build.
 
-The workflow sets it to `/<repo-name>`. With a custom domain, set it to empty and add a `public/CNAME` file. `public/.nojekyll` stops Pages from ignoring the `_next/` folder.
+`public/.nojekyll` stops Pages from ignoring the `_next/` folder.
 
 ## Development
 
