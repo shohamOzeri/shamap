@@ -1,4 +1,34 @@
-import { defineConfig } from 'tinacms';
+import React from 'react';
+import { defineConfig, DateFieldPlugin, useCMS } from 'tinacms';
+
+// New blog posts are named after their date (YYMMDD). Tina's filename generator is synchronous and
+// can't see other files, so the date field loads the existing post names when a new post is opened.
+const existingPosts = new Set();
+
+const postFilename = (values) => {
+  const d = values?.date ? new Date(values.date) : new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const base = `${pad(d.getFullYear() % 100)}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+  let name = base;
+  for (let n = 2; existingPosts.has(name); n += 1) name = `${base}-${n}`;
+  return name;
+};
+
+function PostDateField(props) {
+  const cms = useCMS();
+  const { tinaForm } = props;
+  React.useEffect(() => {
+    if (tinaForm?.crudType !== 'create') return;
+    cms.api.tina
+      .request('{ postConnection(first: 1000) { edges { node { _sys { filename } } } } }', { variables: {} })
+      .then((res) => {
+        res.postConnection.edges.forEach(({ node }) => existingPosts.add(node._sys.filename));
+        tinaForm.finalForm.change('filename', postFilename(tinaForm.finalForm.getState().values));
+      })
+      .catch(() => {});
+  }, []);
+  return React.createElement(DateFieldPlugin.Component, props);
+}
 
 const imageFields = [
   { type: 'image', name: 'image', label: 'Image' },
@@ -143,17 +173,18 @@ export default defineConfig({
       {
         // Blog posts: one Markdown file per post. The file name (from the title) becomes the URL.
         name: 'post', label: 'Blog posts', path: 'content/posts', format: 'md',
-        defaultItem: () => ({ date: new Date().toISOString(), draft: true }),
+        defaultItem: () => ({ date: new Date().toISOString(), author: 'שהם עוזרי', draft: false }),
         ui: {
           router: ({ document }) => `/blog/${document._sys.filename}`,
           filename: {
-            slugify: (values) => (values?.title || '')
-              .toLowerCase().trim().replace(/[^a-z0-9\u0590-\u05ff]+/g, '-').replace(/^-+|-+$/g, ''),
+            readonly: true,
+            slugify: postFilename,
+            description: 'Set automatically from the publish date (YYMMDD, with -2, -3... if that day already has a post).',
           },
         },
         fields: [
           { type: 'string', name: 'title', label: 'Title', isTitle: true, required: true },
-          { type: 'datetime', name: 'date', label: 'Publish date', required: true },
+          { type: 'datetime', name: 'date', label: 'Publish date', required: true, ui: { component: PostDateField } },
           { type: 'string', name: 'author', label: 'Author' },
           { type: 'string', name: 'excerpt', label: 'Short summary (shown in the blog list and in search results)', ui: { component: 'textarea' } },
           { type: 'image', name: 'coverImage', label: 'Cover image' },

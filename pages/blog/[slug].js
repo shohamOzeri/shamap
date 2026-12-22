@@ -59,7 +59,7 @@ export default function Post({ site, post: postDoc }) {
 }
 
 export async function getStaticPaths() {
-  const posts = await getPosts();
+  const posts = await getPosts({ includeDrafts: process.env.NODE_ENV !== 'production' });
   return {
     paths: posts.map((p) => ({ params: { slug: p._sys.filename } })),
     fallback: false,

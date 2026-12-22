@@ -28,7 +28,7 @@ export default function Blog({ site, page: pageDoc, posts }) {
                   <Photo src={p.coverImage} alt={p.coverAlt || `תמונה: ${p.title}`} className="card__photo" />
                   <div className="card__body">
                     <p className="post-meta">
-                      {formatDate(p.date)}{p.author && ` · ${p.author}`}{p.draft && ' · טיוטה'}
+                      {formatDate(p.date)}{p.author && ` · ${p.author}`}
                     </p>
                     {i === 0 && <p className="section__eyebrow">הפוסט האחרון</p>}
                     <h2 className="card__title">{p.title}</h2>
@@ -67,7 +67,6 @@ export async function getStaticProps() {
     excerpt: p.excerpt || null,
     coverImage: p.coverImage || null,
     coverAlt: p.coverAlt || null,
-    draft: !!p.draft,
   }));
   return {
     props: {
