@@ -2,14 +2,13 @@
   "title": "צרי קשר",
   "seo": {
     "title": "",
-    "description": "רוצה לשמוע עוד או לקבוע מפגש? פרטי יצירת קשר עם שהם עוזרי.",
-    "image": ""
+    "description": "רוצה לשמוע עוד או לקבוע מפגש? פרטי יצירת קשר עם שהם עוזרי."
   },
   "intro": "רוצה לשמוע עוד, לשאול שאלה או לקבוע מפגש? אשמח לשמוע ממך.",
   "phone": "050-000-0000",
   "email": "hello@example.com",
   "whatsapp": "972500000000",
-  "whatsappGroup": "",
+  "whatsappGroup": "https://chat.whatsapp.com/<temporary>",
   "whatsappGroupLabel": "",
   "instagram": "https://instagram.com/"
 }
