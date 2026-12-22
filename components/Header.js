@@ -6,11 +6,10 @@ import { asset, services } from '../lib/site';
 export default function Header({ site }) {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
 
-  // Close menus after navigating.
+  // Close the menu after navigating.
   useEffect(() => {
-    const close = () => { setMenuOpen(false); setServicesOpen(false); };
+    const close = () => setMenuOpen(false);
     router.events.on('routeChangeComplete', close);
     router.events.on('hashChangeComplete', close);
     return () => {
@@ -19,7 +18,10 @@ export default function Header({ site }) {
     };
   }, [router.events]);
 
-  const isActive = (href) => router.pathname === href;
+  const isActive = (href) => router.pathname === href || (href !== '/' && router.pathname.startsWith(`${href}/`));
+  const navLink = (href, label) => (
+    <li key={href}><Link href={href} className={`nav__link${isActive(href) ? ' is-active' : ''}`}>{label}</Link></li>
+  );
 
   return (
     <header className="site-header">
@@ -28,6 +30,16 @@ export default function Header({ site }) {
           <img src={asset('/static/logo-mark.png')} alt="" className="nav__logo" />
           <span className="nav__name">{site.title}</span>
         </Link>
+
+        <nav aria-label="ניווט ראשי">
+          <ul className={`nav__menu${menuOpen ? ' is-open' : ''}`}>
+            {navLink('/', 'בית')}
+            {services.map((s) => navLink(s.href, s.label))}
+            {navLink('/blog', 'בלוג')}
+            {navLink('/about', 'אודות')}
+            <li><Link href="/#contact" className="nav__link nav__link--cta">צרי קשר</Link></li>
+          </ul>
+        </nav>
 
         <button
           type="button"
@@ -38,37 +50,8 @@ export default function Header({ site }) {
         >
           <span /><span /><span />
         </button>
-
-        <nav aria-label="ניווט ראשי">
-          <ul className={`nav__menu${menuOpen ? ' is-open' : ''}`}>
-            <li><Link href="/" className={`nav__link${isActive('/') ? ' is-active' : ''}`}>בית</Link></li>
-            <li
-              className={`dropdown${servicesOpen ? ' is-open' : ''}`}
-              onMouseLeave={() => setServicesOpen(false)}
-            >
-              <div className="dropdown__head">
-                <Link href="/#services" className="nav__link">שירותים</Link>
-                <button
-                  type="button"
-                  className="dropdown__toggle"
-                  aria-label="הצג שירותים"
-                  aria-expanded={servicesOpen}
-                  onClick={() => setServicesOpen(!servicesOpen)}
-                >▾</button>
-              </div>
-              <ul className="dropdown__menu">
-                {services.map((s) => (
-                  <li key={s.href}>
-                    <Link href={s.href} className={`dropdown__link${isActive(s.href) ? ' is-active' : ''}`}>{s.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </li>
-            <li><Link href="/about" className={`nav__link${isActive('/about') ? ' is-active' : ''}`}>אודות</Link></li>
-            <li><Link href="/#contact" className="nav__link nav__link--cta">צרי קשר</Link></li>
-          </ul>
-        </nav>
       </div>
+      {menuOpen && <div className="nav__backdrop" onClick={() => setMenuOpen(false)} aria-hidden="true" />}
     </header>
   );
 }

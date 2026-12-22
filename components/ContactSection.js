@@ -5,6 +5,7 @@ export default function ContactSection({ contact }) {
     contact.phone && { field: 'phone', label: 'טלפון', value: contact.phone, href: `tel:${contact.phone}`, ltr: true },
     contact.email && { field: 'email', label: 'אימייל', value: contact.email, href: `mailto:${contact.email}`, ltr: true },
     contact.whatsapp && { field: 'whatsapp', label: 'וואטסאפ', value: 'שליחת הודעה', href: `https://wa.me/${contact.whatsapp}` },
+    contact.whatsappGroup && { field: 'whatsappGroup', label: 'קבוצת וואטסאפ', value: contact.whatsappGroupLabel || 'הצטרפות לקבוצה', href: contact.whatsappGroup },
     contact.instagram && { field: 'instagram', label: 'אינסטגרם', value: 'לעמוד האינסטגרם', href: contact.instagram },
   ].filter(Boolean);
 

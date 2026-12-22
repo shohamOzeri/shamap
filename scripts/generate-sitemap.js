@@ -16,12 +16,17 @@ if (!base) {
 }
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
-// "" for the home page, otherwise "about/", "care/", ...
+// "" for the home page, otherwise "about/", "blog/", "blog/<post>/", ...
 const routes = [''];
-for (const entry of fs.readdirSync(OUT, { withFileTypes: true })) {
-  if (!entry.isDirectory() || EXCLUDE.has(entry.name)) continue;
-  if (fs.existsSync(path.join(OUT, entry.name, 'index.html'))) routes.push(`${entry.name}/`);
-}
+const walk = (dir, prefix) => {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (!entry.isDirectory() || (!prefix && EXCLUDE.has(entry.name))) continue;
+    const route = `${prefix}${encodeURIComponent(entry.name)}/`;
+    if (fs.existsSync(path.join(dir, entry.name, 'index.html'))) routes.push(route);
+    walk(path.join(dir, entry.name), route);
+  }
+};
+walk(OUT, '');
 
 const lastmod = new Date().toISOString().slice(0, 10);
 const urls = routes

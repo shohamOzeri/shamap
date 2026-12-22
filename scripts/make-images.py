@@ -20,7 +20,7 @@ SOURCE_SVG = STATIC / "source" / "ozeri-logo.svg"
 
 NAVY = (44, 62, 92)
 CREAM = (251, 247, 242)
-BLUSH = (232, 200, 190)
+CLAY = (232, 196, 160)
 SKY = (196, 212, 228)
 
 
@@ -54,9 +54,9 @@ def soft_background(size):
     img = Image.new("RGB", size, CREAM)
     draw = ImageDraw.Draw(img)
     for (cx, cy, r, color) in [
-        (0.15, 0.25, 0.45, BLUSH),
+        (0.15, 0.25, 0.45, CLAY),
         (0.85, 0.20, 0.40, SKY),
-        (0.70, 0.90, 0.50, BLUSH),
+        (0.70, 0.90, 0.50, CLAY),
         (0.25, 0.95, 0.35, SKY),
     ]:
         rr = r * max(w, h)

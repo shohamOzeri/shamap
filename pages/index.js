@@ -12,7 +12,7 @@ export default function Home({ site, page: pageDoc, contact: contactDoc }) {
   const contact = useDoc(contactDoc, 'contact');
   const heroBg = asset(page.heroImage || '/static/images/hero-bg.jpg');
   return (
-    <Layout site={site}>
+    <Layout site={site} seo={page.seo}>
       <section className="hero" style={{ backgroundImage: `url(${heroBg})` }} data-tina-field={tinaField(page, 'heroImage')}>
         <div className="container hero__content">
           <div className="hero__card">

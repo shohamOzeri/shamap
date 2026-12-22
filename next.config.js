@@ -14,6 +14,8 @@ module.exports = (phase) => {
     basePath,
     trailingSlash: true,
     images: { unoptimized: true },
+    // Footer shows this year in the exported HTML and updates it in the browser.
+    env: { NEXT_PUBLIC_BUILD_YEAR: String(new Date().getFullYear()) },
     // In dev, Next.js doesn't serve folder index files; map /admin to the TinaCMS admin.
     // In production, GitHub Pages serves /admin/ -> admin/index.html by itself.
     ...(isDev && {

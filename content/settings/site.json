@@ -1,5 +1,11 @@
 {
   "title": "שהם עוזרי",
   "description": "אחות ומדריכה בשיטת המודעות לפוריות",
-  "url": "https://shohamozeri.com"
+  "url": "https://shohamozeri.com",
+  "seo": {
+    "keywords": "שיטת המודעות לפוריות, מודעות לפוריות, ליווי אחרי לידה, אחות, שהם עוזרי",
+    "image": ""
+  },
+  "footerTagline": "אחות ומדריכה בשיטת המודעות לפוריות",
+  "footerCopyright": "כל הזכויות שמורות."
 }

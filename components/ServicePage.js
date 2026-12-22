@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { tinaField } from 'tinacms/dist/react';
 import Layout from './Layout';
 import Photo from './Photo';
@@ -10,7 +11,7 @@ import { getCommonDocs, getDoc } from '../lib/tina';
 export default function ServicePage({ site, page: pageDoc, collection }) {
   const page = useDoc(pageDoc, collection);
   return (
-    <Layout site={site} title={page.title} description={page.description}>
+    <Layout site={site} title={page.title} seo={page.seo}>
       <section className="page-head">
         <div className="container">
           <h1 className="page-head__title" data-tina-field={tinaField(page, 'title')}>{page.title}</h1>
@@ -27,6 +28,7 @@ export default function ServicePage({ site, page: pageDoc, collection }) {
             <div key={i} className={`row${i % 2 === 1 ? ' row--reverse' : ''}`} data-tina-field={tinaField(s)}>
               <div className="row__text">
                 {s.heading && <h2 data-tina-field={tinaField(s, 'heading')}>{s.heading}</h2>}
+                {s.tabs?.length > 0 && <SectionTabs tabs={s.tabs} />}
                 {s.body && <p data-tina-field={tinaField(s, 'body')}>{s.body}</p>}
               </div>
               <div data-tina-field={tinaField(s, 'image')}>
@@ -39,6 +41,30 @@ export default function ServicePage({ site, page: pageDoc, collection }) {
 
       <ContactCta />
     </Layout>
+  );
+}
+
+// Buttons that switch between alternative texts of a section; the first tab is shown by default.
+function SectionTabs({ tabs }) {
+  const [active, setActive] = useState(0);
+  const tab = tabs[active] || tabs[0];
+  return (
+    <>
+      <div className="tabs" role="tablist">
+        {tabs.map((t, i) => (
+          <button
+            key={i}
+            type="button"
+            role="tab"
+            aria-selected={i === active}
+            className={`tabs__btn${i === active ? ' is-active' : ''}`}
+            onClick={() => setActive(i)}
+            data-tina-field={tinaField(t, 'label')}
+          >{t.label}</button>
+        ))}
+      </div>
+      {tab.body && <p role="tabpanel" data-tina-field={tinaField(tab, 'body')}>{tab.body}</p>}
+    </>
   );
 }
 

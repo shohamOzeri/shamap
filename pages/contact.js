@@ -7,7 +7,7 @@ import { getCommonDocs, getDoc } from '../lib/tina';
 export default function Contact({ site, contact: contactDoc }) {
   const contact = useDoc(contactDoc, 'contact');
   return (
-    <Layout site={site} title={contact.title}>
+    <Layout site={site} title={contact.title} seo={contact.seo}>
       <ContactSection contact={contact} />
     </Layout>
   );
