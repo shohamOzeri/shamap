@@ -40,6 +40,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Keep line breaks typed in CMS textarea fields */
+p[data-tina-field],
+.card__text { white-space: pre-line; }
+
 img { max-width: 100%; display: block; }
 a { color: var(--c-navy); text-decoration: none; }
 
