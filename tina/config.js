@@ -1,5 +1,5 @@
 import React from 'react';
-import { defineConfig, DateFieldPlugin, useCMS } from 'tinacms';
+import { defineConfig, DateFieldPlugin, useCMS, wrapFieldsWithMeta } from 'tinacms';
 
 // New blog posts are named after their date (YYMMDD). Tina's filename generator is synchronous and
 // can't see other files, so the date field loads the existing post names when a new post is opened.
@@ -29,6 +29,14 @@ function PostDateField(props) {
   }, []);
   return React.createElement(DateFieldPlugin.Component, props);
 }
+
+// Shown greyed out: editors can see where something points but can't change it.
+const LockedField = wrapFieldsWithMeta(({ input }) =>
+  React.createElement('input', {
+    type: 'text', value: input.value ?? '', readOnly: true, disabled: true, dir: 'ltr',
+    className: 'shadow-inner block w-full px-3 py-2 text-base border border-gray-200 rounded-md bg-gray-100 text-gray-400 cursor-not-allowed',
+  })
+);
 
 const imageFields = [
   { type: 'image', name: 'image', label: 'Image' },
@@ -113,6 +121,21 @@ export default defineConfig({
               { type: 'string', name: 'button', label: 'Button label' },
             ],
           },
+          {
+            type: 'object', name: 'nav', label: 'Navigation bar items', list: true,
+            ui: { itemProps: (item) => ({ label: item?.label }) },
+            fields: [
+              { type: 'string', name: 'label', label: 'Text' },
+              { type: 'string', name: 'href', label: 'Link (fixed)', ui: { component: LockedField }, },
+            ],
+          },
+          {
+            type: 'object', name: 'navCta', label: 'Navigation bar highlighted button',
+            fields: [
+              { type: 'string', name: 'label', label: 'Text' },
+              { type: 'string', name: 'href', label: 'Link (fixed)', ui: { component: LockedField }, },
+            ],
+          },
           { type: 'string', name: 'footerTagline', label: 'Footer tagline' },
           { type: 'string', name: 'footerCopyright', label: 'Footer copyright text (after "© year name.")' },
         ],
@@ -122,9 +145,20 @@ export default defineConfig({
         ...singleFile('home', '/'),
         fields: [
           seoField,
+          { type: 'image', name: 'heroLogo', label: 'Hero logo (empty = default)' },
           { type: 'string', name: 'heroTitle', label: 'Hero title' },
           { type: 'string', name: 'heroSubtitle', label: 'Hero subtitle', ui: { component: 'textarea' } },
+          {
+            type: 'object', name: 'heroButtons', label: 'Hero buttons', list: true,
+            ui: { itemProps: (item) => ({ label: item?.label }) },
+            fields: [
+              { type: 'string', name: 'label', label: 'Text' },
+              { type: 'string', name: 'href', label: 'Link (fixed)', ui: { component: LockedField }, },
+              { type: 'string', name: 'style', label: 'Style (fixed)', ui: { component: LockedField }, options: [{ value: 'primary', label: 'Filled' }, { value: 'outline', label: 'Outline' }] },
+            ],
+          },
           { type: 'image', name: 'heroImage', label: 'Hero background image (empty = default)' },
+          { type: 'string', name: 'servicesEyebrow', label: 'Services section: small text above the title' },
           { type: 'string', name: 'servicesTitle', label: 'Services title' },
           {
             type: 'object', name: 'services', label: 'Service cards', list: true,
@@ -132,7 +166,7 @@ export default defineConfig({
             fields: [
               { type: 'string', name: 'title', label: 'Title' },
               { type: 'string', name: 'description', label: 'Description', ui: { component: 'textarea' } },
-              { type: 'string', name: 'link', label: 'Link', options: ['/fertility-awareness', '/postpartum-care'] },
+              { type: 'string', name: 'link', label: 'Link (fixed)', ui: { component: LockedField }, options: ['/fertility-awareness', '/postpartum-care'] },
               ...imageFields,
             ],
           },
@@ -204,6 +238,7 @@ export default defineConfig({
         name: 'contact', label: 'Contact', path: 'content/pages', format: 'json',
         ...singleFile('contact', '/contact'),
         fields: [
+          { type: 'string', name: 'eyebrow', label: 'Small text above the title' },
           { type: 'string', name: 'title', label: 'Title' },
           seoField,
           { type: 'string', name: 'intro', label: 'Intro' },

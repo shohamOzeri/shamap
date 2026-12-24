@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
-import { asset, services } from '../lib/site';
+import { tinaField } from 'tinacms/dist/react';
+import { asset } from '../lib/site';
 
 export default function Header({ site }) {
   const router = useRouter();
@@ -33,11 +34,10 @@ export default function Header({ site }) {
 
         <nav aria-label="ניווט ראשי">
           <ul className={`nav__menu${menuOpen ? ' is-open' : ''}`}>
-            {navLink('/', 'בית')}
-            {services.map((s) => navLink(s.href, s.label))}
-            {navLink('/blog', 'בלוג')}
-            {navLink('/about', 'אודות')}
-            <li><Link href="/#contact" className="nav__link nav__link--cta">צרי קשר</Link></li>
+            {site.nav?.map((item) => navLink(item.href, item.label))}
+            {site.navCta?.label && (
+              <li><Link href={site.navCta.href || '/#contact'} className="nav__link nav__link--cta" data-tina-field={tinaField(site, 'navCta')}>{site.navCta.label}</Link></li>
+            )}
           </ul>
         </nav>
 

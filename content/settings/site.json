@@ -2,12 +2,36 @@
   "title": "שהם עוזרי",
   "description": "אחות ומדריכה בשיטת המודעות לפוריות",
   "url": "https://shohamozeri.com",
-  "seo": {
-    "image": ""
-  },
+  "seo": {},
   "cta": {
     "text": "רוצה לשמוע עוד? אשמח לעמוד לרשותך.",
     "button": "צרי קשר"
+  },
+  "nav": [
+    {
+      "label": "בית",
+      "href": "/"
+    },
+    {
+      "label": "שיטת המודעות לפוריות",
+      "href": "/fertility-awareness"
+    },
+    {
+      "label": "ליווי אחרי לידה",
+      "href": "/postpartum-care"
+    },
+    {
+      "label": "בלוג",
+      "href": "/blog"
+    },
+    {
+      "label": "אודות",
+      "href": "/about"
+    }
+  ],
+  "navCta": {
+    "label": "צרי קשר",
+    "href": "/#contact"
   },
   "footerTagline": "אחות ומדריכה בשיטת המודעות לפוריות",
   "footerCopyright": "כל הזכויות שמורות."

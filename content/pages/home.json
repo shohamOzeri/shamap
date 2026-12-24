@@ -3,8 +3,14 @@
     "title": "",
     "description": "שהם עוזרי, אחות על מלא ומדריכה מוסמכת בשיטת המודעות לפוריות. קורסים, ליווי אישי וליווי אחרי לידה."
   },
+  "heroLogo": "",
   "heroTitle": "שהם עוזרי",
   "heroSubtitle": "אחות מוסמכת ומורה של שיטת המודעות לפוריות.\n ליווי אישי ומקצועי בהכרת הגוף המחזורי ובתקופה שאחרי הלידה.",
+  "heroButtons": [
+    { "label": "אודות", "href": "/about", "style": "primary" },
+    { "label": "צרי קשר", "href": "/#contact", "style": "outline" }
+  ],
+  "servicesEyebrow": "מה אני מציעה",
   "heroImage": "/static/uploads/b0355443d3b1874a8bb81620ce05b7f51.jpg",
   "servicesTitle": "ההצעות שלי",
   "services": [

@@ -16,14 +16,15 @@ export default function Home({ site, page: pageDoc, contact: contactDoc }) {
       <section className="hero" style={{ backgroundImage: `url(${heroBg})` }} data-tina-field={tinaField(page, 'heroImage')}>
         <div className="container hero__content">
           <div className="hero__card">
-            <img src={asset('/static/full-logo.jpeg')} alt={page.heroTitle || ''} className="hero__logo" />
+            <img src={asset(page.heroLogo || '/static/full-logo.jpeg')} alt={page.heroTitle || ''} className="hero__logo" data-tina-field={tinaField(page, 'heroLogo')} />
             <h1 className="hero__title" data-tina-field={tinaField(page, 'heroTitle')}>{page.heroTitle}</h1>
             {page.heroSubtitle && (
               <p className="hero__subtitle" data-tina-field={tinaField(page, 'heroSubtitle')}>{page.heroSubtitle}</p>
             )}
             <div className="hero__actions">
-              <Link href="/about" className="btn btn--primary">אודות</Link>
-              <Link href="/#contact" className="btn btn--outline">צרי קשר</Link>
+              {page.heroButtons?.map((b, i) => (
+                <Link key={i} href={b.href || '/'} className={`btn btn--${b.style === 'outline' ? 'outline' : 'primary'}`} data-tina-field={tinaField(b)}>{b.label}</Link>
+              ))}
             </div>
           </div>
         </div>
@@ -32,7 +33,7 @@ export default function Home({ site, page: pageDoc, contact: contactDoc }) {
       <section id="services" className="section services">
         <div className="container">
           <div className="section__head">
-            <p className="section__eyebrow">מה אני מציעה</p>
+            <p className="section__eyebrow" data-tina-field={tinaField(page, 'servicesEyebrow')}>{page.servicesEyebrow}</p>
             <h2 className="section__title" data-tina-field={tinaField(page, 'servicesTitle')}>{page.servicesTitle}</h2>
           </div>
           <div className="cards">

@@ -13,7 +13,7 @@ export default function ContactSection({ contact }) {
     <section id="contact" className="section contact">
       <div className="container">
         <div className="section__head">
-          <p className="section__eyebrow">נשמח להיות בקשר</p>
+          <p className="section__eyebrow" data-tina-field={tinaField(contact, 'eyebrow')}>{contact.eyebrow || 'נשמח להיות בקשר'}</p>
           <h2 className="section__title" data-tina-field={tinaField(contact, 'title')}>{contact.title}</h2>
           {contact.intro && <p className="section__lead" data-tina-field={tinaField(contact, 'intro')}>{contact.intro}</p>}
         </div>
