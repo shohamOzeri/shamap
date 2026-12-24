@@ -1,12 +1,17 @@
 import Link from 'next/link';
+import { tinaField } from 'tinacms/dist/react';
+import { useDoc } from '../lib/useDoc';
 
 // Call-to-action band shown at the bottom of every page except home (which ends with the contact section).
-export default function ContactCta({ text = 'רוצה לשמוע עוד? אשמח לעמוד לרשותך.' }) {
+// Text and button label come from the site settings in TinaCMS.
+export default function ContactCta({ site: siteDoc }) {
+  const site = useDoc(siteDoc, 'site');
+  const cta = site.cta || {};
   return (
     <section className="cta">
       <div className="container">
-        <p className="cta__text">{text}</p>
-        <Link href="/#contact" className="btn btn--primary">צרי קשר</Link>
+        <p className="cta__text" data-tina-field={tinaField(cta, 'text')}>{cta.text}</p>
+        <Link href="/#contact" className="btn btn--primary" data-tina-field={tinaField(cta, 'button')}>{cta.button}</Link>
       </div>
     </section>
   );

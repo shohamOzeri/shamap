@@ -16,7 +16,6 @@ export default function Seo({ site, title, seo = {} }) {
     <Head>
       <title>{fullTitle}</title>
       <meta name="description" content={desc} />
-      {site.seo?.keywords && <meta name="keywords" content={site.seo.keywords} />}
       {canonical && <link rel="canonical" href={canonical} />}
       {canonical && <meta property="og:url" content={canonical} />}
       <meta property="og:title" content={fullTitle} />

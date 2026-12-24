@@ -44,7 +44,7 @@ export default function Blog({ site, page: pageDoc, posts }) {
         </div>
       </section>
 
-      <ContactCta />
+      <ContactCta site={site} />
     </Layout>
   );
 }

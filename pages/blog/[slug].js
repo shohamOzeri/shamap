@@ -53,7 +53,7 @@ export default function Post({ site, post: postDoc }) {
         </section>
       </article>
 
-      <ContactCta />
+      <ContactCta site={site} />
     </Layout>
   );
 }

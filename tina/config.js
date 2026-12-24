@@ -40,7 +40,7 @@ const seoField = {
   type: 'object', name: 'seo', label: 'SEO',
   fields: [
     { type: 'string', name: 'title', label: 'Browser / search title (empty = page title)' },
-    { type: 'string', name: 'description', label: 'Search description', ui: { component: 'textarea' } },
+    { type: 'string', name: 'description', label: 'Search description (1-2 full sentences, ~150 characters, unique per page)', ui: { component: 'textarea' } },
     { type: 'image', name: 'image', label: 'Social sharing image (empty = site default)' },
   ],
 };
@@ -103,8 +103,14 @@ export default defineConfig({
           {
             type: 'object', name: 'seo', label: 'SEO defaults',
             fields: [
-              { type: 'string', name: 'keywords', label: 'Keywords (comma separated)' },
               { type: 'image', name: 'image', label: 'Default social sharing image (empty = /static/og-image.jpg)' },
+            ],
+          },
+          {
+            type: 'object', name: 'cta', label: 'Contact button band (bottom of every inner page)',
+            fields: [
+              { type: 'string', name: 'text', label: 'Text' },
+              { type: 'string', name: 'button', label: 'Button label' },
             ],
           },
           { type: 'string', name: 'footerTagline', label: 'Footer tagline' },

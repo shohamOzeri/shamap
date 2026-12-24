@@ -39,7 +39,7 @@ export default function ServicePage({ site, page: pageDoc, collection }) {
         </div>
       </section>
 
-      <ContactCta />
+      <ContactCta site={site} />
     </Layout>
   );
 }

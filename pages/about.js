@@ -26,7 +26,7 @@ export default function About({ site, page: pageDoc }) {
           </div>
         </div>
       </section>
-      <ContactCta />
+      <ContactCta site={site} />
     </Layout>
   );
 }
