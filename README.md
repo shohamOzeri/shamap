@@ -15,7 +15,7 @@ A static Next.js site in Hebrew (RTL), deployed to GitHub Pages, with content ma
 | ---------------------- | ----------------------------- | --------------------------------------- |
 | `/`                    | `pages/index.js`              | `content/pages/home.json`               |
 | `/fertility-awareness` | `pages/fertility-awareness.js`| `content/pages/fertility-awareness.json`|
-| `/care`                | `pages/care.js`               | `content/pages/care.json`               |
+| `/postpartum-care`     | `pages/postpartum-care.js`              | `content/pages/postpartum-care.json`               |
 | `/about`               | `pages/about.js`              | `content/pages/about.json`              |
 | `/contact`             | `pages/contact.js`            | `content/pages/contact.json`            |
 
@@ -26,7 +26,7 @@ The contact section is a shared component (`components/ContactSection.js`). It a
 
 `components/Header.js`:
 - **בית** → `/`
-- **שירותים** → `/#services`. The ▾ button (or hovering/focusing on desktop) opens a dropdown with links to `/fertility-awareness` and `/care`. The list of services is in `lib/site.js`.
+- **שירותים** → `/#services`. The ▾ button (or hovering/focusing on desktop) opens a dropdown with links to `/fertility-awareness` and `/postpartum-care`. The list of services is in `lib/site.js`.
 - **אודות** → `/about`
 - **צרי קשר** → `/#contact`
 

@@ -132,7 +132,7 @@ export default defineConfig({
             fields: [
               { type: 'string', name: 'title', label: 'Title' },
               { type: 'string', name: 'description', label: 'Description', ui: { component: 'textarea' } },
-              { type: 'string', name: 'link', label: 'Link', options: ['/fertility-awareness', '/care'] },
+              { type: 'string', name: 'link', label: 'Link', options: ['/fertility-awareness', '/postpartum-care'] },
               ...imageFields,
             ],
           },
@@ -156,8 +156,8 @@ export default defineConfig({
         fields: servicePageFields,
       },
       {
-        name: 'care', label: 'Postpartum care', path: 'content/pages', format: 'json',
-        ...singleFile('care', '/care'),
+        name: 'postpartumCare', label: 'Postpartum care', path: 'content/pages', format: 'json',
+        ...singleFile('postpartum-care', '/postpartum-care'),
         fields: servicePageFields,
       },
       {
