@@ -2,7 +2,9 @@
   "title": "שהם עוזרי",
   "description": "אחות ומורה של שיטת המודעות לפוריות",
   "url": "https://shohamozeri.com",
-  "seo": {},
+  "seo": {
+    "image": "/static/uploads/81.png"
+  },
   "cta": {
     "text": "רוצה לשמוע עוד? אשמח לעמוד לרשותך.",
     "button": "צרי קשר"
