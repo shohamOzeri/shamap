@@ -4,6 +4,7 @@
     "description": "שהם עוזרי, אחות על מלא ומדריכה מוסמכת בשיטת המודעות לפוריות. קורסים, ליווי אישי וליווי אחרי לידה.",
     "image": "/static/uploads/81.png"
   },
+  "heroLogo": "/static/uploads/%D7%A9%D7%94%D7%9D-%D7%A2%D7%95%D7%96%D7%A8%D7%99.png",
   "heroTitle": "שהם עוזרי",
   "heroSubtitle": "אחות מוסמכת ומורה של שיטת המודעות לפוריות.\n ליווי אישי ומקצועי בהכרת הגוף המחזורי ובתקופה שאחרי הלידה.",
   "heroButtons": [
@@ -19,7 +20,7 @@
     }
   ],
   "heroImage": "/static/uploads/b0355443d3b1874a8bb81620ce05b7f51.jpg",
-  "servicesEyebrow": "מה אני מציעה",
+  "servicesEyebrow": "שירותים",
   "servicesTitle": "ההצעות שלי",
   "services": [
     {
@@ -33,7 +34,7 @@
       "title": "ליווי אחרי לידה",
       "description": "ליווי מקצועי ורגיש בשבועות ובחודשים שאחרי הלידה: \nמגיעה במטרה להביא ידע וניסיון לאמא טריה על מנת לאפשר לה מנוחה וביטחון בתקופה כל כך עדינה..",
       "link": "/postpartum-care",
-      "image": "/static/uploads/תמונה-עם-כחל-4.jpg",
+      "image": "/static/uploads/%D7%AA%D7%9E%D7%95%D7%A0%D7%94-%D7%A2%D7%9D-%D7%9B%D7%97%D7%9C3.jpg",
       "imageAlt": "תמונה: ליווי אחרי לידה"
     }
   ]
