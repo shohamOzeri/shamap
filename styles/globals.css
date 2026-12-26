@@ -196,6 +196,16 @@ h1, h2, h3 {
 .card__text { margin: 0 0 1.2em; color: var(--c-ink-soft); }
 .card__more { margin-top: auto; font-family: var(--head); font-weight: 500; color: var(--c-earth-dark); }
 
+/* Postpartum offer cards: three across */
+.offer-band { background: var(--c-bg-alt); padding-bottom: 0; }
+.offer { text-align: center; }
+.row__body { white-space: pre-line; }
+.offer__title { color: var(--c-navy); }
+.offer__text { max-width: 720px; margin: 0 auto; color: var(--c-ink-soft); white-space: pre-line; }
+.cards--offer { max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: start; margin-top: 24px; }
+.cards--offer .card__title { text-align: center; }
+.cards--offer .card:hover { transform: none; box-shadow: var(--shadow-sm); }
+
 /* ---------- Blog ---------- */
 .cards--blog { max-width: none; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
 /* The newest post spans the full row, with the photo beside the text. */
@@ -336,7 +346,7 @@ h1, h2, h3 {
   }
 
 
-  .cards, .row, .row--reverse, .card--featured { grid-template-columns: 1fr; }
+  .cards, .cards--offer, .row, .row--reverse, .card--featured { grid-template-columns: 1fr; }
   .card--featured .card__photo { aspect-ratio: 16 / 10; min-height: 0; }
   .row--reverse .row__text { order: 0; }
 }

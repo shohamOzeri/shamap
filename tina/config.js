@@ -56,7 +56,7 @@ const seoField = {
 const servicePageFields = [
   { type: 'string', name: 'title', label: 'Title', required: true },
   seoField,
-  { type: 'string', name: 'intro', label: 'Intro', ui: { component: 'textarea' } },
+  { type: 'string', name: 'intro', label: 'Intro (*text* = bold)', ui: { component: 'textarea' } },
   ...imageFields,
   {
     type: 'object', name: 'sections', label: 'Sections', list: true,
@@ -192,7 +192,22 @@ export default defineConfig({
       {
         name: 'postpartumCare', label: 'Postpartum care', path: 'content/pages', format: 'json',
         ...singleFile('postpartum-care', '/postpartum-care'),
-        fields: servicePageFields,
+        fields: [
+          ...servicePageFields.slice(0, 3),
+          { type: 'string', name: 'extraTitle', label: 'First section: title' },
+          { type: 'string', name: 'extraBody', label: 'First section: text (*text* = bold)', ui: { component: 'textarea' } },
+          { type: 'image', name: 'extraImage', label: 'First section: image' },
+          { type: 'string', name: 'extraImageAlt', label: 'First section: image description (accessibility)' },
+          { type: 'string', name: 'offerTitle', label: 'Offer section: title' },
+          {
+            type: 'object', name: 'offerCards', label: 'Offer section: cards', list: true,
+            ui: { itemProps: (item) => ({ label: item?.title }) },
+            fields: [
+              { type: 'string', name: 'title', label: 'Title' },
+              { type: 'string', name: 'body', label: 'Text (*text* = bold)', ui: { component: 'textarea' } },
+            ],
+          },
+        ],
       },
       {
         name: 'blog', label: 'Blog page', path: 'content/pages', format: 'json',
